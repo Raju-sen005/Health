@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Health-to-Action AI Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        .page-section { display: none; }
+        .active-section { display: block; animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Mobile Sidebar Overlay */
+        #sidebar.open { transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900">
+
+    <div class="flex h-screen overflow-hidden relative">
+        
+        <button onclick="toggleSidebar()" class="lg:hidden fixed bottom-6 right-6 z-50 bg-blue-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-xl">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#0a192f] text-white flex flex-col shrink-0 transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:static lg:inset-auto">
+            <div class="p-6 flex items-center justify-between">
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-robot text-white text-sm"></i>
+                    </div> 
+                    HEALTH AGENT
+                </h1>
+                <button onclick="toggleSidebar()" class="lg:hidden text-slate-400 text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <nav class="flex-1 px-4 space-y-2 mt-4">
+                <button onclick="showPage('home')" class="nav-link w-full flex items-center gap-3 p-3 bg-blue-600 rounded-lg shadow-lg">
+                    <i class="fas fa-home w-5"></i> Home
+                </button>
+                <button onclick="showPage('health')" class="nav-link w-full flex items-center gap-3 p-3 hover:bg-slate-800 rounded-lg transition">
+                    <i class="fas fa-heartbeat w-5"></i> Health Data
+                </button>
+                <button onclick="showPage('logs')" class="nav-link w-full flex items-center gap-3 p-3 hover:bg-slate-800 rounded-lg transition">
+                    <i class="fas fa-terminal w-5"></i> AI Log
+                </button>
+                <button onclick="showPage('grocery')" class="nav-link w-full flex items-center gap-3 p-3 hover:bg-slate-800 rounded-lg transition">
+                    <i class="fas fa-shopping-cart w-5"></i> Grocery Store
+                </button>
+                <button onclick="showPage('account')" class="nav-link w-full flex items-center gap-3 p-3 hover:bg-slate-800 rounded-lg transition">
+                    <i class="fas fa-user-circle w-5"></i> Account
+                </button>
+            </nav>
+
+            <div class="p-6 border-t border-slate-700">
+                <button onclick="showPage('settings')" class="nav-link w-full flex items-center gap-3 p-3 text-slate-400 hover:text-white">
+                    <i class="fas fa-cog w-5"></i> Settings
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50 w-full">
+            
+            <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                <div>
+                    <h2 id="page-title" class="text-2xl font-bold text-slate-800">My Health Status</h2>
+                    <p class="text-slate-500 italic text-sm md:text-base">AI Lifestyle Personal Assistant</p>
+                </div>
+                <div class="flex items-center gap-3 bg-white p-2 pr-4 rounded-full shadow-sm border border-slate-200">
+                    <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" class="w-8 h-8 md:w-10 md:h-10 rounded-full" alt="User" />
+                    <div class="hidden sm:block">
+                        <p class="text-xs font-bold leading-none">Sahil Dev</p>
+                        <span class="text-[10px] text-green-500 font-bold uppercase tracking-tighter">● Watch Connected</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="max-w-6xl mx-auto">
+                
+                <section id="home" class="page-section active-section">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-slate-200">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase mb-4 tracking-widest">Morning Vitals</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex flex-col justify-center">
+                                    <p class="text-slate-400 text-xs font-bold mb-1">SLEEP QUALITY</p>
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="text-4xl font-black text-slate-800">4.5</span>
+                                        <span class="text-slate-500 font-bold text-xs uppercase tracking-tighter">Hours</span>
+                                    </div>
+                                    <div class="mt-2 text-[10px] font-bold text-red-500 px-2 py-0.5 bg-red-50 rounded-full w-fit">CRITICAL FATIGUE</div>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 flex flex-col justify-center">
+                                    <p class="text-slate-400 text-xs font-bold mb-1">ACTIVITY</p>
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="text-4xl font-black text-slate-800">1200</span>
+                                        <span class="text-slate-500 font-bold text-xs uppercase tracking-tighter">Steps</span>
+                                    </div>
+                                    <div class="mt-2 text-[10px] font-bold text-orange-500 px-2 py-0.5 bg-orange-50 rounded-full w-fit">BELOW GOAL</div>
+                                </div>
+                            </div>
+                            <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-xl flex gap-3 items-center">
+                                <i class="fas fa-brain text-blue-500 text-xl animate-pulse"></i>
+                                <p id="ai-thought-text" class="text-slate-700 text-sm italic font-medium">"Ready to analyze your daily data..."</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase mb-4 tracking-widest">Agent Control</h3>
+                            <div class="flex-1 mb-6">
+                                <div class="p-4 bg-green-50 rounded-xl border border-green-100 flex items-center justify-between">
+                                    <span class="text-green-800 font-bold text-sm">System Status</span>
+                                    <span class="flex h-2 w-2 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.8)]"></span>
+                                </div>
+                                <div id="active-task-ui" class="hidden mt-4 p-4 border border-slate-100 rounded-xl bg-slate-50">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase">Current Task</p>
+                                    <p id="task-name" class="text-sm font-bold text-slate-800">Processing...</p>
+                                    <div class="mt-2 w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+                                        <div id="progress-bar" class="bg-blue-600 h-full w-0 transition-all duration-500"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="start-task-btn" class="w-full bg-[#0a192f] text-white py-4 rounded-xl font-bold hover:bg-slate-800 transition active:scale-95 flex items-center justify-center gap-3">
+                                START AI AGENT <i class="fas fa-bolt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="logs" class="page-section">
+                    <div class="bg-[#0f172a] rounded-2xl shadow-2xl overflow-hidden border border-slate-800">
+                        <div class="bg-[#1e293b] p-3 px-5 flex items-center gap-2 border-b border-slate-700">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <span class="text-[10px] text-slate-400 font-mono ml-4">health-agent-core.log</span>
+                        </div>
+                        <div id="log-container" class="p-5 font-mono text-sm h-[400px] overflow-y-auto space-y-2 text-green-400 scrollbar-hide">
+                            <p class="opacity-50 text-slate-500 italic">No logs generated yet. Start a task to see AI activity.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="grocery" class="page-section">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 group hover:shadow-lg transition">
+                            <div class="h-40 bg-slate-50 rounded-xl mb-4 flex items-center justify-center text-4xl group-hover:scale-110 transition">🥥</div>
+                            <h4 class="font-bold">Electrolyte Water</h4>
+                            <p class="text-slate-400 text-xs mt-1 leading-relaxed">Agent's pick for post-fatigue recovery.</p>
+                            <div class="mt-4 flex items-center justify-between">
+                                <span class="text-blue-600 font-black text-lg">₹75.00</span>
+                                <button class="bg-slate-900 text-white w-10 h-10 rounded-lg flex items-center justify-center"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="health" class="page-section text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
+                    <i class="fas fa-chart-line text-4xl text-slate-300 mb-4"></i>
+                    <p class="text-slate-500">Historical Health Insights Data Coming Soon...</p>
+                </section>
+                <section id="account" class="page-section text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
+                    <i class="fas fa-user-circle text-4xl text-slate-300 mb-4"></i>
+                    <p class="text-slate-500">Account Management Section...</p>
+                </section>
+                <section id="settings" class="page-section text-center py-20 bg-white rounded-2xl border border-dashed border-slate-300">
+                    <i class="fas fa-cog text-4xl text-slate-300 mb-4"></i>
+                    <p class="text-slate-500">System Preferences...</p>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 1. Sidebar Toggle for Mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        }
+
+        // 2. Page Navigation with Title Update
+        function showPage(pageId) {
+            document.querySelectorAll(".page-section").forEach((s) => s.classList.remove("active-section"));
+            document.getElementById(pageId).classList.add("active-section");
+            
+            // Mobile: Close sidebar on click
+            if(window.innerWidth < 1024) toggleSidebar();
+
+            // Update UI
+            const titles = {
+                'home': 'My Health Status',
+                'health': 'Historical Insights',
+                'logs': 'AI System Logs',
+                'grocery': 'AI Grocery Recommendations',
+                'account': 'My Profile',
+                'settings': 'Preferences'
+            };
+            document.getElementById('page-title').innerText = titles[pageId];
+
+            document.querySelectorAll(".nav-link").forEach((link) => {
+                link.classList.remove("bg-blue-600", "shadow-lg");
+                link.classList.add("hover:bg-slate-800");
+            });
+            event.currentTarget.classList.add("bg-blue-600", "shadow-lg");
+            event.currentTarget.classList.remove("hover:bg-slate-800");
+        }
+
+        // 3. AI Execution Simulation
+        const startBtn = document.getElementById("start-task-btn");
+        const aiThoughtText = document.getElementById("ai-thought-text");
+        const logContainer = document.getElementById("log-container");
+        const progressBar = document.getElementById("progress-bar");
+        const activeTaskUI = document.getElementById("active-task-ui");
+
+        function addLog(msg, type = "info") {
+            if (logContainer.querySelector('p.italic')) logContainer.innerHTML = '';
+            const entry = document.createElement("p");
+            entry.className = type === "warn" ? "text-yellow-400" : type === "action" ? "text-blue-400" : "text-green-400";
+            entry.innerHTML = `<span class="text-slate-600">[${new Date().toLocaleTimeString()}]</span> ${msg}`;
+            logContainer.appendChild(entry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        startBtn.addEventListener("click", async () => {
+            startBtn.disabled = true;
+            activeTaskUI.classList.remove('hidden');
+            startBtn.innerHTML = 'AI WORKING... <i class="fas fa-spinner fa-spin ml-2"></i>';
+            startBtn.classList.replace("bg-[#0a192f]", "bg-blue-900");
+
+            const workflow = [
+                { msg: "Checking Oura Ring & Watch Data...", log: "Fetching latest vital sensors...", progress: 20 },
+                { msg: "Calculating Cortisol & Fatigue Levels...", log: "Analysis: Sleep debt detected (-3.5h).", type: "warn", progress: 40 },
+                { msg: "Finding best nutritional recovery...", log: "Decision: High-electrolyte hydration required.", progress: 60 },
+                { msg: "Initializing Playwright Browser...", log: "Launching Browser Instance...", type: "action", progress: 80 },
+                { msg: "Success! Items added to cart.", log: "Checkout ready on Blinkit.", progress: 100 }
+            ];
+
+            for (const step of workflow) {
+                aiThoughtText.innerText = `"${step.msg}"`;
+                addLog(step.log, step.type);
+                progressBar.style.width = step.progress + '%';
+                await new Promise(r => setTimeout(r, 1500));
+            }
+
+            startBtn.innerHTML = 'TASK COMPLETED <i class="fas fa-check ml-2"></i>';
+            startBtn.classList.replace("bg-blue-900", "bg-green-600");
+            
+            setTimeout(() => {
+                startBtn.disabled = false;
+                activeTaskUI.classList.add('hidden');
+                progressBar.style.width = '0%';
+                startBtn.innerHTML = 'START AI AGENT <i class="fas fa-bolt"></i>';
+                startBtn.classList.replace("bg-green-600", "bg-[#0a192f]");
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
